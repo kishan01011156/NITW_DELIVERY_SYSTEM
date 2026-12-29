@@ -14,6 +14,11 @@ export function Navbar({ user }: NavbarProps) {
   const router = useRouter();
   const [loggingOut, setLoggingOut] = useState(false);
 
+  // Keep the login page separated from the main website navbar
+  if (pathname === "/login") {
+    return null;
+  }
+
   async function handleLogout() {
     setLoggingOut(true);
     try {
@@ -25,13 +30,11 @@ export function Navbar({ user }: NavbarProps) {
     }
   }
 
-  const navItems = user
-    ? [
-        { label: "Home", href: "/" },
-        { label: "Request Order", href: "/request-order" },
-        { label: "Freelance", href: "/freelance" },
-      ]
-    : [{ label: "Home", href: "/" }];
+  const navItems = [
+    { label: "Home", href: "/" },
+    { label: "Request Order", href: "/request-order" },
+    { label: "Freelance", href: "/freelance" },
+  ];
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur">
@@ -116,26 +119,24 @@ export function Navbar({ user }: NavbarProps) {
       </div>
 
       {/* Mobile navigation bar */}
-      {user && (
-        <nav className="flex border-t border-slate-100 bg-white px-2 py-1.5 sm:hidden">
-          {navItems.map((item) => {
-            const active = pathname === item.href;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`flex-1 rounded-md py-1.5 text-center text-xs font-semibold transition ${
-                  active
-                    ? "bg-indigo-50 text-indigo-700"
-                    : "text-slate-600 hover:bg-slate-50"
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-      )}
+      <nav className="flex border-t border-slate-100 bg-white px-2 py-1.5 sm:hidden">
+        {navItems.map((item) => {
+          const active = pathname === item.href;
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`flex-1 rounded-md py-1.5 text-center text-xs font-semibold transition ${
+                active
+                  ? "bg-indigo-50 text-indigo-700"
+                  : "text-slate-600 hover:bg-slate-50"
+              }`}
+            >
+              {item.label}
+            </Link>
+          );
+        })}
+      </nav>
     </header>
   );
 }

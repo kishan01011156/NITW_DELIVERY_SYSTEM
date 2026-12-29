@@ -1,23 +1,16 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
-import { getSessionUser } from "@/lib/auth/session";
+import { getActiveOrDemoUser } from "@/lib/auth/session";
 import { DEFAULT_BASE_DELIVERY_FEE, MAX_PRIORITY_TIP } from "@/lib/constants";
 
 export async function GET() {
-  const user = await getSessionUser();
-  if (!user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
-
+  const user = await getActiveOrDemoUser();
   const orders = await db.listOrdersByRequester(user.id);
   return NextResponse.json({ orders });
 }
 
 export async function POST(request: Request) {
-  const user = await getSessionUser();
-  if (!user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const user = await getActiveOrDemoUser();
 
   try {
     const body = (await request.json()) as {

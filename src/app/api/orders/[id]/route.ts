@@ -1,16 +1,13 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
-import { getSessionUser } from "@/lib/auth/session";
+import { getActiveOrDemoUser } from "@/lib/auth/session";
 import { MAX_PRIORITY_TIP } from "@/lib/constants";
 
 export async function PATCH(
   request: Request,
   context: { params: Promise<{ id: string }> }
 ) {
-  const user = await getSessionUser();
-  if (!user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const user = await getActiveOrDemoUser();
 
   const { id } = await context.params;
   const existing = await db.findOrderById(id);

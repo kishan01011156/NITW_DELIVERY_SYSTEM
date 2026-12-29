@@ -1,13 +1,9 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { redirect } from "next/navigation";
-import { getSessionUser } from "@/lib/auth/session";
+import { getActiveOrDemoUser } from "@/lib/auth/session";
 
 async function FreelanceGate() {
-  const user = await getSessionUser();
-  if (!user) {
-    redirect("/login");
-  }
+  const user = await getActiveOrDemoUser();
 
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-xs">

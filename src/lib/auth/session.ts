@@ -91,3 +91,24 @@ export async function getSessionUser(): Promise<Student | null> {
 
   return db.findStudentById(payload.userId);
 }
+
+const DEMO_STUDENT: Student = {
+  id: "demo-student",
+  phone: "+919999999999",
+  name: "Guest Student",
+  hostel: "1.8k Ultra Mega Hostel",
+  roomNo: "101",
+  profilePhoto: null,
+  role: "student",
+  createdAt: "2026-01-01T00:00:00.000Z",
+  updatedAt: "2026-01-01T00:00:00.000Z",
+};
+
+/**
+ * Temporary helper to allow entering the main website without login checks.
+ * Switch callers back to `getSessionUser()` when enforcing authentication.
+ */
+export async function getActiveOrDemoUser(): Promise<Student> {
+  const user = await getSessionUser();
+  return user ?? DEMO_STUDENT;
+}

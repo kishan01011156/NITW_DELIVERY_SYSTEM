@@ -1,15 +1,10 @@
 import { Suspense } from "react";
-import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
-import { getSessionUser } from "@/lib/auth/session";
+import { getActiveOrDemoUser } from "@/lib/auth/session";
 import { RequestOrderClient } from "@/components/RequestOrderClient";
 
 async function RequestOrderGate() {
-  const user = await getSessionUser();
-  if (!user) {
-    redirect("/login");
-  }
-
+  const user = await getActiveOrDemoUser();
   const orders = await db.listOrdersByRequester(user.id);
   return <RequestOrderClient user={user} initialOrders={orders} />;
 }

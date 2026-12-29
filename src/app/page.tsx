@@ -1,46 +1,4 @@
 import Link from "next/link";
-import { Suspense } from "react";
-import { getSessionUser } from "@/lib/auth/session";
-
-async function HeroActions() {
-  const user = await getSessionUser();
-
-  if (user) {
-    return (
-      <div className="mt-8 flex flex-wrap items-center gap-4">
-        <Link
-          href="/request-order"
-          className="rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
-        >
-          Request a Parcel Delivery
-        </Link>
-        <Link
-          href="/freelance"
-          className="rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-800 transition hover:bg-slate-50"
-        >
-          Deliver as a Freelancer
-        </Link>
-      </div>
-    );
-  }
-
-  return (
-    <div className="mt-8 flex flex-wrap items-center gap-4">
-      <Link
-        href="/login"
-        className="rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
-      >
-        Login / Register with Phone
-      </Link>
-      <a
-        href="#how-it-works"
-        className="rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-800 transition hover:bg-slate-50"
-      >
-        How It Works
-      </a>
-    </div>
-  );
-}
 
 export default function HomePage() {
   return (
@@ -61,13 +19,26 @@ export default function HomePage() {
             extra pocket money.
           </p>
 
-          <Suspense
-            fallback={
-              <div className="mt-8 h-11 w-64 animate-pulse rounded-xl bg-slate-100" />
-            }
-          >
-            <HeroActions />
-          </Suspense>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <Link
+              href="/request-order"
+              className="rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
+            >
+              Request a Parcel Delivery
+            </Link>
+            <Link
+              href="/freelance"
+              className="rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-800 transition hover:bg-slate-50"
+            >
+              Deliver as a Freelancer
+            </Link>
+            <Link
+              href="/login"
+              className="text-sm font-semibold text-indigo-600 hover:underline"
+            >
+              Login / Register →
+            </Link>
+          </div>
         </div>
 
         {/* Subtle decorative campus route card */}
